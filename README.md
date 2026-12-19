@@ -1,9 +1,99 @@
 # Prof Pilote
 
-Application web progressive (PWA) : https://playsireps.github.io/Appreciations/
 
-Auteur : PlaysirEPS — version 3.8.0.
+*L'assistant pédagogique des enseignants : notes, appréciations, conseils de classe et plans de classe.* — *Valoriser les réussites, accompagner les progrès.*
 
-Assistant pédagogique des enseignants : notes, appréciations, conseils de classe et plans de classe. Utilisable dans tout établissement ; l'établissement peut être précisé, si besoin, pour chaque classe.
+Auteur : **PlaysirEPS** · Version 3.9.0
 
-Ce dépôt contient la version compilée de l'application. Tout le traitement a lieu dans le navigateur de l'enseignant : ce site ne reçoit aucune donnée scolaire. L'utilisation avec des données d'élèves réelles nécessite l'accord du chef d'établissement (responsable des traitements) ; utilisez la démonstration ou des données fictives d'ici là.
+Application web progressive (PWA), installable et utilisable hors connexion, pour créer ses classes depuis Pronote, École Directe ou un tableur, saisir ou importer les notes, rédiger, personnaliser et relire les appréciations, préparer les conseils de classe, construire les plans de classe et suivre les élèves. **Tout est traité sur l'appareil de l'enseignant** : aucun serveur de traitement, aucun service externe, aucune IA externe, aucun traceur.
+
+Principes : PWA First · Local First · Extension Ready · Privacy by Design · Human in Control.
+
+> Application conçue selon les principes de protection des données dès la conception. Son utilisation avec des données scolaires réelles nécessite une validation institutionnelle appropriée. Elle n'est pas présentée comme validée par l'établissement et ne revendique aucune certification.
+
+## Démarrer
+
+```bash
+npm install
+npm run dev            # développement
+npm test               # tests unitaires (Vitest)
+npm run build          # PWA dans dist/ (manifeste, service worker)
+npm run preview        # sert dist/ sur http://localhost:4173
+npm run test:e2e       # parcours fonctionnels, PWA, sécurité, confidentialité, V3 et accessibilité (Playwright + axe-core)
+npm run build:apercu   # fichier unique de prévisualisation (sans service worker)
+node scripts/rapport-tests.mjs   # rapports Markdown à partir des résultats réels
+```
+
+## Nouveautés de la version 3.9.0
+
+- **Mes formulations par thème** : une colonne par thème, formulations personnelles puis de base (badges), glisser-déposer, copier-coller, suppression et ajout, chaque manipulation confirmée. Vue « Liste » toujours disponible.
+- **Menu simplifié** : Mes formulations, Mes modèles et Mon style deviennent les réglages du Générateur d'appréciations ; la Relecture intelligente s'ouvre en onglet depuis le Générateur et le Conseil de classe.
+
+## Nouveautés de la version 3.8.0
+
+- Tri des tableaux d'élèves par colonne ; groupes réunissant plusieurs classes.
+- Sauvegarde et transfert des classes protégés par mot de passe (autre ordinateur, collègue professeur principal).
+
+## Nouveautés de la version 3.7.0
+
+- Accord du chef d'établissement : message prérédigé pour le demander, déclaration de l'accord qui masque le bandeau d'avertissement.
+
+## Nouveautés de la version 3.6.0
+
+- Bilan de l'année : synthèse des semestres ou trimestres, option « Bilan anonyme » (profil général sans prénom ni donnée personnelle), longueur adaptée au livret scolaire.
+
+## Nouveautés de la version 3.5.0
+
+- Générateur compact (catégories repliables, éléments choisis visibles dans les titres) et personnalisable (catégories, ordre, rubriques, repli, nombre d'éléments).
+
+## Nouveautés de la version 3.4.0
+
+- Mes classes › « Modifier la liste » : édition groupée des élèves (groupe, classe, accord, prénom, nom, pseudonyme, identifiant), ajout et suppression de lignes.
+
+## Nouveautés de la version 3.3.2
+
+- Nouveau logo Prof Pilote (icônes, favicon et visuels régénérés).
+
+## Nouveautés de la version 3.3.0
+
+- Générateur : trois propositions à chaque génération (selon vos réglages, concise, encourageante).
+- Rubrique « Suggestions et corrections » pour écrire au créateur (playsir.eps@gmail.com).
+- Une seule page de saisie par donnée : élèves et classes dans « Mes classes », notes et moyennes dans le « Carnet de notes ».
+- Menu simplifié : « Mes élèves » (fiches, suivi), « Ma rédaction » (formulations, modèles, style), « Aide » (installation, à propos), avec des onglets.
+
+## Nouveautés de la version 3.2.0
+
+- Accueil confidentialité au premier lancement : règles essentielles du RGPD et choix du stockage (session temporaire ou coffre chiffré).
+
+## Nouveautés de la version 3.1.0
+
+- Réglage du générateur à partir de vos propres appréciations (proposé à la première utilisation) : items reconnus, formulations personnelles, relecture des réglages et suggestions d'amélioration ; analyse locale, textes non conservés.
+- Plans de classe : assistant de disposition (rangées, îlots, U, libre) avec aperçu, et disposition libre où les tables se déplacent par glisser-déposer.
+
+## Nouveautés de la version 3.0.0
+
+- Application générique, utilisable dans tout établissement : aucune information d'établissement intégrée. L'établissement peut être précisé, si besoin, pour chaque classe.
+- Nouveau logo et charte claire et colorée (bleu nuit, bleu, orange).
+- Création de classes et import d'élèves depuis un fichier (CSV, TXT, XLSX, ODS, « .xls » web) ou un copier-coller, avec détection des colonnes, correspondance modifiable et minimisation des données.
+- Carnet de notes : saisie au clavier, barèmes, coefficients, codes Abs/Disp/N.Not/N.Rdu/Inap, moyennes pondérées, import de relevés, export, report vers les appréciations.
+- Plans de classe : dispositions modifiables, glisser-déposer, placement automatique sous consignes, suggestions issues des observations et du conseil.
+- Dictée vocale traitée uniquement sur l'appareil.
+- Personnalisation : thème contraste élevé, polices de lisibilité, taille jusqu'à 200 %, interligne, menu et page d'accueil.
+- SheetJS (vulnérable) remplacé par un lecteur de tableurs interne : aucune dépendance de production vulnérable connue (`npm audit --omit=dev`).
+- Audit d'accessibilité automatisé (axe-core) sur toutes les rubriques et tous les thèmes.
+
+La base locale s'appelle `prof-pilote` ; les données et les fichiers exportés par les versions précédentes de l'application sont repris automatiquement.
+
+## Organisation
+
+- `apps/pwa` — application React (interface, stockage web, service worker) ; `apps/extension` — réservé.
+- `packages/*` — noyau métier indépendant de React, du DOM et du stockage : référentiel, formulations, moteur de génération par règles, relecture, analyse des bulletins, lecture et écriture de tableurs (`tableur`), import scolaire et moyennes (`import-scolaire`), plans de classe (`plan-classe`), réglage à partir des appréciations de l'enseignant (`calibrage`), confidentialité, sécurité, format portable, contrats de stockage, identité de l'application (`branding` : nom, logo, couleurs), démonstration.
+- `docs/user`, `docs/technical`, `docs/deployment`, `docs/extension`, `docs/rgpd` — documentation (aussi consultable dans l'application, hors connexion).
+- `tests/unit`, `tests/e2e` — tests automatisés et rapports de résultats.
+
+## Données
+
+- Préférences rédactionnelles : IndexedDB (Dexie), sans donnée d'élève, exportables au format JSON portable.
+- Données scolaires : en mémoire par défaut ; coffre chiffré facultatif (AES-GCM 256, PBKDF2 600 000 itérations), durée fixée par le responsable du traitement, purge automatique.
+
+Voir `docs/technical/architecture.md`, `docs/rgpd/00-sommaire.md` et `docs/technical/rapport-securite.md`.

@@ -3,7 +3,7 @@
 
 *L'assistant pédagogique des enseignants : notes, appréciations, conseils de classe et plans de classe.* — *Valoriser les réussites, accompagner les progrès.*
 
-Auteur : **PlaysirEPS** · Version 4.2.0
+Auteur : **PlaysirEPS** · Version 4.3.0
 
 Application web progressive (PWA), installable et utilisable hors connexion, pour créer ses classes depuis Pronote, École Directe ou un tableur, saisir ou importer les notes, rédiger, personnaliser et relire les appréciations, préparer les conseils de classe, construire les plans de classe et suivre les élèves. **Tout est traité sur l'appareil de l'enseignant** : aucun serveur de traitement, aucun service externe, aucune IA externe, aucun traceur.
 
@@ -26,6 +26,10 @@ node scripts/construire-banque.mjs                                   # banque na
 npx vite-node --config vitest.config.ts scripts/exporter-referentiel.ts  # référentiel complet (referentiel/*.json, *.csv)
 npx vite-node --config vitest.config.ts scripts/mesurer-diversite.ts     # mesures avant / après (docs/technical/rapport-diversite-v4.md)
 ```
+
+## Nouveautés de la version 4.3.0
+
+- Réglages du générateur réunis : le générateur n'a plus que deux onglets, « Rédiger » et « Réglages ». L'onglet Réglages regroupe, par sections, la rédaction par défaut, les profils et le style, les modèles, les formulations (bibliothèque, conseils, référentiel), les packs disciplinaires et la personnalisation, la relecture automatique et l'affichage du générateur. Dans « Rédiger », une barre d'ajustement rapide garde le ton, la longueur et la richesse, avec un lien « Tous les réglages ». Aucun réglage ne change de valeur ; les anciennes adresses et raccourcis (Alt+5, Alt+6, Alt+7) ouvrent directement la bonne section.
 
 ## Nouveautés de la version 4.2.0
 

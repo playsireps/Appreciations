@@ -3,7 +3,7 @@
 
 *L'assistant pédagogique des enseignants : notes, appréciations, conseils de classe et plans de classe.* — *Valoriser les réussites, accompagner les progrès.*
 
-Auteur : **PlaysirEPS** · Version 3.9.0
+Auteur : **PlaysirEPS** · Version 4.1.0
 
 Application web progressive (PWA), installable et utilisable hors connexion, pour créer ses classes depuis Pronote, École Directe ou un tableur, saisir ou importer les notes, rédiger, personnaliser et relire les appréciations, préparer les conseils de classe, construire les plans de classe et suivre les élèves. **Tout est traité sur l'appareil de l'enseignant** : aucun serveur de traitement, aucun service externe, aucune IA externe, aucun traceur.
 
@@ -22,7 +22,27 @@ npm run preview        # sert dist/ sur http://localhost:4173
 npm run test:e2e       # parcours fonctionnels, PWA, sécurité, confidentialité, V3 et accessibilité (Playwright + axe-core)
 npm run build:apercu   # fichier unique de prévisualisation (sans service worker)
 node scripts/rapport-tests.mjs   # rapports Markdown à partir des résultats réels
+node scripts/construire-banque.mjs                                   # banque native : sources → donnees/banque.json (contrôles)
+npx vite-node --config vitest.config.ts scripts/exporter-referentiel.ts  # référentiel complet (referentiel/*.json, *.csv)
+npx vite-node --config vitest.config.ts scripts/mesurer-diversite.ts     # mesures avant / après (docs/technical/rapport-diversite-v4.md)
 ```
+
+## Nouveautés de la version 4.1.0
+
+- **Neuf packs disciplinaires** facultatifs en plus de l'EPS : Français, Mathématiques, Histoire-géographie et EMC, Langues vivantes, Sciences, Technologie et numérique, Arts plastiques, Éducation musicale, Enseignements professionnels (497 formulations, 146 critères, 39 conseils). Activation dans *Mes formulations › Bibliothèque native*.
+
+## Nouveautés de la version 4.0.0
+
+- **Bibliothèque native de 1 522 formulations** relues (14 thèmes, six niveaux de nuance, dix intentions), chacune reliée aux critères qu'elle exprime : le générateur n'emploie une formulation que si le critère est coché. Consultation, recherche, filtres, favoris, désactivation, duplication, prévisualisation, import et export dans *Mes formulations › Bibliothèque native*.
+- **Moteur rédactionnel** : formulations combinées, architectures variées, anti-répétition (mots, structures, idées, élève, classe), contrôle de cohérence ; **trois propositions réellement différentes**.
+- **Richesse rédactionnelle** (1 à 5), indépendante de la longueur ; nouveaux tons et priorité « Progression ».
+- **Pack EPS** facultatif (306 formulations, 61 critères) ; architecture de packs disciplinaires extensible.
+- **Personnalisation locale** transparente, désactivable, réinitialisable.
+- Migration automatique des préférences 3.x. Mesures avant / après : `docs/technical/rapport-diversite-v4.md`. Journal : `CHANGELOG.md`.
+
+## Nouveautés de la version 3.10.0
+
+- **Générateur** : classe, période et discipline en haut de la page ; chaque « Modifier » ouvre la fiche de la classe sur le bon champ puis ramène au générateur. La colonne de gauche est réservée aux élèves.
 
 ## Nouveautés de la version 3.9.0
 
@@ -87,7 +107,7 @@ La base locale s'appelle `prof-pilote` ; les données et les fichiers exportés 
 ## Organisation
 
 - `apps/pwa` — application React (interface, stockage web, service worker) ; `apps/extension` — réservé.
-- `packages/*` — noyau métier indépendant de React, du DOM et du stockage : référentiel, formulations, moteur de génération par règles, relecture, analyse des bulletins, lecture et écriture de tableurs (`tableur`), import scolaire et moyennes (`import-scolaire`), plans de classe (`plan-classe`), réglage à partir des appréciations de l'enseignant (`calibrage`), confidentialité, sécurité, format portable, contrats de stockage, identité de l'application (`branding` : nom, logo, couleurs), démonstration.
+- `packages/*` — noyau métier indépendant de React, du DOM et du stockage : référentiel, formulations, banque native de formulations (`banque`), moteur de génération par règles, relecture, analyse des bulletins, lecture et écriture de tableurs (`tableur`), import scolaire et moyennes (`import-scolaire`), plans de classe (`plan-classe`), réglage à partir des appréciations de l'enseignant (`calibrage`), confidentialité, sécurité, format portable, contrats de stockage, identité de l'application (`branding` : nom, logo, couleurs), démonstration.
 - `docs/user`, `docs/technical`, `docs/deployment`, `docs/extension`, `docs/rgpd` — documentation (aussi consultable dans l'application, hors connexion).
 - `tests/unit`, `tests/e2e` — tests automatisés et rapports de résultats.
 
